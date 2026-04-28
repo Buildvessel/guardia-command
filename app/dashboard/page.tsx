@@ -3,7 +3,7 @@
 // Dashboard requires auth + live Firebase — never prerender
 export const dynamic = 'force-dynamic'
 
-import dynamic from 'next/dynamic'
+import dynamicImport from 'next/dynamic'
 import { useState } from 'react'
 import { TopBar } from '@/components/layout/TopBar'
 import { Sidebar } from '@/components/layout/Sidebar'
@@ -14,7 +14,7 @@ import { useActiveIncidents } from '@/lib/hooks/useActiveIncidents'
 import { useGuardianStatus } from '@/lib/hooks/useGuardianStatus'
 
 // LiveMap must be client-only — Mapbox GL requires the browser
-const LiveMap = dynamic(
+const LiveMap = dynamicImport(
   () => import('@/components/map/LiveMap').then((m) => ({ default: m.LiveMap })),
   { ssr: false, loading: () => <MapLoadingState /> }
 )
