@@ -3,11 +3,14 @@
 import { SOSAlert } from '@/types'
 import { ElapsedTimer } from '@/components/common/ElapsedTimer'
 import { StatusBadge } from '@/components/common/StatusBadge'
+import { VeraPriorityScore } from '@/components/vera/VeraPriorityScore'
+import type { VeraAssessment } from '@/types/vera'
 
 interface IncidentCardProps {
   alert: SOSAlert
   isSelected: boolean
   onClick: () => void
+  assessment?: VeraAssessment
 }
 
 const sourceConfig = {
@@ -16,7 +19,7 @@ const sourceConfig = {
   route_timeout: { label: 'Route timeout', variant: 'route_timeout' as const },
 }
 
-export function IncidentCard({ alert, isSelected, onClick }: IncidentCardProps) {
+export function IncidentCard({ alert, isSelected, onClick, assessment }: IncidentCardProps) {
   const source = sourceConfig[alert.source] ?? { label: alert.source, variant: 'default' as const }
   const shortId = alert.ownerUserId?.slice(0, 8) ?? 'Unknown'
 
@@ -65,10 +68,7 @@ export function IncidentCard({ alert, isSelected, onClick }: IncidentCardProps) 
             </svg>
             <span className="text-white/25 text-[10px] font-mono">No audio</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-1 h-1 rounded-full bg-[#c47bff]/60 animate-pulse" />
-            <span className="text-[#c47bff]/70 text-[10px] font-mono">Assessing...</span>
-          </div>
+          <VeraPriorityScore assessment={assessment} />
         </div>
 
         {/* Row 4: contacts + dispatch */}

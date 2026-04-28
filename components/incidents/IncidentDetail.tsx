@@ -4,10 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { SOSAlert } from '@/types'
 import { ElapsedTimer } from '@/components/common/ElapsedTimer'
 import { StatusBadge } from '@/components/common/StatusBadge'
+import { VeraAssessmentPanel } from '@/components/vera/VeraAssessmentPanel'
+import type { VeraAssessment } from '@/types/vera'
 
 interface IncidentDetailProps {
   alert: SOSAlert | null
   onClose: () => void
+  assessment?: VeraAssessment
 }
 
 const mapToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN
@@ -18,7 +21,7 @@ const sourceConfig = {
   route_timeout: { label: 'Route timeout', variant: 'route_timeout' as const },
 }
 
-export function IncidentDetail({ alert, onClose }: IncidentDetailProps) {
+export function IncidentDetail({ alert, onClose, assessment }: IncidentDetailProps) {
   return (
     <AnimatePresence>
       {alert && (
@@ -53,15 +56,8 @@ export function IncidentDetail({ alert, onClose }: IncidentDetailProps) {
           {/* Scrollable content */}
           <div className="flex-1 overflow-y-auto scrollbar-thin">
             {/* Vera assessment panel */}
-            <div className="mx-3 mt-3 border border-[#c47bff]/20 bg-[#c47bff]/[0.04] rounded-lg p-3.5">
-              <div className="flex items-center gap-2 mb-2.5">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#c47bff] animate-pulse" />
-                <span className="text-[#c47bff] text-[10px] font-mono uppercase tracking-widest">Vera Assessment</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-5 h-5 border-2 border-[#c47bff]/30 border-t-[#c47bff] rounded-full animate-spin flex-shrink-0" />
-                <span className="text-[#c47bff]/60 text-xs font-mono">Vera is assessing this incident...</span>
-              </div>
+            <div className="mx-3 mt-3">
+              <VeraAssessmentPanel assessment={assessment} alert={alert} />
             </div>
 
             {/* Map section */}

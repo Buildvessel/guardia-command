@@ -2,15 +2,18 @@
 
 import { SOSAlert } from '@/types'
 import { IncidentCard } from './IncidentCard'
+import type { VeraAssessment } from '@/types/vera'
 
 interface IncidentFeedProps {
   alerts: SOSAlert[]
   loading: boolean
   selectedId: string | null
   onSelect: (id: string) => void
+  assessments: Map<string, VeraAssessment>
+  onOpenBrief?: () => void
 }
 
-export function IncidentFeed({ alerts, loading, selectedId, onSelect }: IncidentFeedProps) {
+export function IncidentFeed({ alerts, loading, selectedId, onSelect, assessments, onOpenBrief }: IncidentFeedProps) {
   return (
     <div className="flex flex-col h-full">
       {/* Feed header */}
@@ -23,7 +26,17 @@ export function IncidentFeed({ alerts, loading, selectedId, onSelect }: Incident
             </span>
           )}
         </div>
-        <span className="text-white/20 text-[10px] font-mono uppercase tracking-wider">Live</span>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onOpenBrief}
+            className="flex items-center gap-1.5 text-[#c47bff]/50 hover:text-[#c47bff]/80 transition-colors"
+            aria-label="Open morning brief"
+          >
+            <div className="w-1 h-1 rounded-full bg-[#c47bff]/50" />
+            <span className="text-[10px] font-mono uppercase tracking-wider">Brief</span>
+          </button>
+          <span className="text-white/20 text-[10px] font-mono uppercase tracking-wider">Live</span>
+        </div>
       </div>
 
       {/* Feed content */}
@@ -40,6 +53,7 @@ export function IncidentFeed({ alerts, loading, selectedId, onSelect }: Incident
                 alert={alert}
                 isSelected={selectedId === alert.id}
                 onClick={() => onSelect(alert.id)}
+                assessment={assessments.get(alert.id)}
               />
             ))}
           </div>

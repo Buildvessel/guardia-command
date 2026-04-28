@@ -5,13 +5,16 @@ export const dynamic = 'force-dynamic'
 
 import dynamicImport from 'next/dynamic'
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { TopBar } from '@/components/layout/TopBar'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { IncidentFeed } from '@/components/incidents/IncidentFeed'
 import { IncidentDetail } from '@/components/incidents/IncidentDetail'
+import { MorningBriefPanel } from '@/components/vera/MorningBriefPanel'
 import { useSOSAlerts } from '@/lib/hooks/useSOSAlerts'
 import { useActiveIncidents } from '@/lib/hooks/useActiveIncidents'
 import { useGuardianStatus } from '@/lib/hooks/useGuardianStatus'
+import { useVeraAssessments } from '@/lib/hooks/useVeraAssessments'
 
 // LiveMap must be client-only — Mapbox GL requires the browser
 const LiveMap = dynamicImport(
@@ -21,13 +24,18 @@ const LiveMap = dynamicImport(
 
 export default function DashboardPage() {
   const [selectedAlertId, setSelectedAlertId] = useState<string | null>(null)
+  const [showBrief, setShowBrief] = useState(false)
+
   const { alerts, loading: alertsLoading } = useSOSAlerts()
   const { incidents } = useActiveIncidents()
   const { guardians } = useGuardianStatus()
+  const { assessments } = useVeraAssessments(alerts)
 
   const selectedAlert = alerts.find((a) => a.id === selectedAlertId) ?? null
+  const selectedAssessment = selectedAlertId ? assessments.get(selectedAlertId) : undefined
 
   function handleSelectAlert(id: string) {
+    setShowBrief(false)
     setSelectedAlertId(id === selectedAlertId ? null : id)
   }
 
@@ -63,8 +71,38 @@ export default function DashboardPage() {
             loading={alertsLoading}
             selectedId={selectedAlertId}
             onSelect={handleSelectAlert}
+            assessments={assessments}
+            onOpenBrief={() => {
+              setSelectedAlertId(null)
+              setShowBrief(true)
+            }}
           />
-          <IncidentDetail alert={selectedAlert} onClose={handleCloseDetail} />
+
+          {/* Detail panel — slides over feed */}
+          <IncidentDetail
+            alert={selectedAlert}
+            onClose={handleCloseDetail}
+            assessment={selectedAssessment}
+          />
+
+          {/* Morning brief panel — slides over feed */}
+          <AnimatePresence>
+            {showBrief && (
+              <motion.div
+                key="brief"
+                initial={{ x: 320, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: 320, opacity: 0 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+                className="absolute inset-0 bg-[#0a0c10] z-10 flex flex-col"
+              >
+                <MorningBriefPanel
+                  recentAlerts={alerts}
+                  onClose={() => setShowBrief(false)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>
