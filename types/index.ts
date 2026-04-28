@@ -52,3 +52,31 @@ export interface Operator {
   zone?: string
   role?: 'operator' | 'manager' | 'admin'
 }
+
+export interface SafeRoute {
+  id: string
+  userId: string
+  destination: string
+  estimatedArrival?: Timestamp
+  active: boolean
+  latitude?: number
+  longitude?: number
+  originLatitude?: number
+  originLongitude?: number
+  startedAt?: Timestamp
+  driverName?: string
+  vehicleRegistration?: string
+}
+
+export interface UnitMember {
+  id: string
+  userId: string
+  callSign?: string
+  unitId?: string
+  latitude: number
+  longitude: number
+  batteryLevel?: number
+  lastActiveAt?: Timestamp
+  motionStatus?: 'stationary' | 'moving' | 'running'
+  commsStatus?: 'online' | 'offline' | 'mesh'
+}
