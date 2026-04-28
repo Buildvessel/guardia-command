@@ -1,5 +1,8 @@
 'use client'
 
+// Dashboard requires auth + live Firebase — never prerender
+export const dynamic = 'force-dynamic'
+
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
 import { TopBar } from '@/components/layout/TopBar'
