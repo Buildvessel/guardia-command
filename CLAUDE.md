@@ -103,6 +103,12 @@ Vera speaks everywhere she operates. Nobody in danger reads. Nobody in a control
 - In text: same voice — terse, data-first, no warmth performance.
 - Never make Vera sound like a consumer assistant. She is a command intelligence.
 
+## Pages with errors — not yet built (Phase 4)
+- /dashboard/settings — Settings page. Needs: organisation profile, zone configuration, operator management, notification preferences.
+- /dashboard/units — Unit Management. Needs: add/remove response units, assign operators, track unit status and location.
+- /dashboard/evidence — Evidence Vault. Needs: browse all evidence packages by incident, download audio/location/timeline bundles, chain-of-custody documents.
+These pages should show a clean "Coming in Phase 4" placeholder for now rather than an error. Build proper pages in Phase 4.
+
 ## What's built — Phase 1 complete
 - Auth: login page, Firebase auth, protected dashboard routes
 - Layout: Sidebar, TopBar (live alert count)
